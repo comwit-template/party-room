@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- 공유 이미지의 원본. 이름과 사진을 고친 뒤 1200×630 화면으로 열어 찍어서 public/og.png 에 저장한다. -->
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../node_modules/@fontsource-variable/playfair/opsz-italic.css" />
+<style>
+  body {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    margin: 0;
+    overflow: hidden;
+    /* 이름표가 가운데 크게 오도록 사진을 넓혀 쓴다. */
+    background: url("../../public/house/hero.webp") 0 0 / 2400px auto;
+    background-position: -600px -549px;
+    color: #131a36;
+  }
+  h1 {
+    position: absolute;
+    top: 402px;
+    left: 600px;
+    margin: 0;
+    font: italic 300 49px/1 "Playfair Variable", serif;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+  }
+</style>
+<h1>After Seven</h1>

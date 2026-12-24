@@ -2,18 +2,57 @@
 @import "tw-animate-css";
 @import "./comwit-tokens.css";
 
-/* Project theme: override comwit-tokens.css L0 values here, without editing components.
+/* 사이트 테마. 불을 낮춘 식당의 벽지(남색), 은식기와 식탁보(은회색), 초(옅은 노랑) 셋뿐이다.
+   아래 값을 바꾸면 사이트와 관리자 전체가 바뀐다. 전역 요소 규칙은 @layer base 안에 둔다. */
+:root {
+  --canvas: #e7e9ed; /* 식탁보 */
+  --canvas-raised: #f6f7f9;
+  --canvas-overlay: #f6f7f9;
+  --surface-subtle: #dde0e6;
+  --fill: #d6dae1;
+  --fill-strong: #c6cbd5;
 
-   :root {
-     --brand: #0b68ba;         Buttons, links, focus, and selection
-     --brand-strong: #08528f;  Hover
-     --radius-scale: 0.6;     Scale all radii
-   }
+  --ink: #131a36; /* 벽지의 남색 */
+  --ink-soft: #3b4260;
+  --ink-muted: #596079;
+  --ink-subtle: #8b91a5;
 
-   Put global element rules (button, h1, etc.) in @layer base. Unlayered rules
-   override Tailwind utilities and silently alter press states, focus rings, and fonts. */
+  --line: #cdd1da;
+  --line-strong: #a2a8b8;
+
+  --brand: #131a36;
+  --brand-strong: #28315a;
+  --brand-ink: #131a36;
+  --brand-surface: #d9dde6;
+
+  --night: #0c132b; /* 첫 사진의 벽과 같은 어둠 */
+  --night-soft: #1b2444;
+  --cloth: #c5c9d1; /* 첫 사진의 식탁보가 이어지는 색 */
+  --silver: #b9c0ce; /* 남색 바탕의 옅은 글자 */
+  --candle: #f4e4ae; /* 초. 단추와 고른 것에만 쓴다 */
+
+  --text-scale: 1.02;
+  --radius: 2px;
+  --card-radius: 2px;
+  --pill-radius: 2px;
+}
+
+@theme inline {
+  /* 이름, 숫자, 영어 제목에 쓰는 가는 이탤릭. 한글은 프리텐다드로 넘어간다. */
+  --font-numeral: "Playfair Variable", var(--font-sans);
+  --color-night: var(--night);
+  --color-night-soft: var(--night-soft);
+  --color-cloth: var(--cloth);
+  --color-silver: var(--silver);
+  --color-candle: var(--candle);
+}
 
 @layer base {
+  /* 한글이 낱말 가운데에서 끊기지 않게 한다. */
+  body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
   /* Always reserve the page scrollbar's space so layouts keep the same width whether or
      not the page scrolls. Dialog scroll locks (react-remove-scroll) add a margin equal to
      the scrollbar width; the gutter already holds that space, so cancel the margin.
@@ -23,5 +62,124 @@
   }
   html body[data-scroll-locked] {
     margin-right: 0 !important;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* 이름과 숫자. 클수록 획이 가늘어지는 글꼴이라 크기는 글꼴이 알아서 맞춘다. */
+  .numeral {
+    font-family: var(--font-numeral);
+    font-style: italic;
+    font-optical-sizing: auto;
+    font-variant-numeric: lining-nums;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+  }
+  /* 첫 화면. 사진을 아래에 맞춰 채우고, 사진과 같은 비율의 상자 안에 이름을 두어 화면이 달라져도 이름표를 벗어나지 않는다.
+     이름표의 자리가 다른 사진으로 바꾸면 아래의 --card-* 를 사진 높이와 너비의 비율로 고친다. */
+  .hero-box {
+    container-type: size;
+    aspect-ratio: 4 / 5;
+  }
+  .hero-picture {
+    --card-y: 70.2%;
+    --card-w: 34%;
+    --card-size: 6.7cqw;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 100cqw;
+    aspect-ratio: 4 / 5;
+    transform: translateX(-50%);
+  }
+  .hero-card {
+    position: absolute;
+    top: var(--card-y);
+    left: 50%;
+    width: var(--card-w);
+    transform: translate(-50%, -50%);
+    font-size: var(--card-size);
+  }
+  @media (min-width: 1024px) {
+    .hero-box {
+      aspect-ratio: auto;
+      height: max(100svh, 38rem);
+    }
+    .hero-picture {
+      --card-y: 70.6%;
+      --card-w: 10.4%;
+      --card-size: calc(max(100cqw, 177.78cqh) * 0.0196);
+      width: max(100cqw, 177.78cqh);
+      aspect-ratio: 16 / 9;
+    }
+  }
+  /* 위에서 본 식탁. 자리는 모두 상자의 비율로 정해 두고, 휴대폰에서는 통째로 세워 옆에 숫자를 둔다. */
+  .seat-box {
+    container-type: size;
+    aspect-ratio: 540 / 1400;
+  }
+  .seat-plan {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100cqh;
+    height: 100cqw;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  @media (min-width: 768px) {
+    .seat-box {
+      aspect-ratio: 1400 / 540;
+    }
+    .seat-plan {
+      width: 100cqw;
+      height: 100cqh;
+      transform: translate(-50%, -50%);
+    }
+  }
+  .seat-piece {
+    position: absolute;
+    max-width: none;
+    transform: translate(-50%, -50%) rotate(var(--turn, 0deg)) translateY(var(--out, 0));
+    transition:
+      left 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+      top 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.35s ease;
+  }
+  .seat-piece[data-on="false"] {
+    --out: 45%;
+    opacity: 0;
+  }
+  /* 이미 찬 시간. 가는 빗금 */
+  .hatch {
+    background: repeating-linear-gradient(135deg, var(--ink-soft) 0 1px, transparent 1px 5px);
+  }
+  .rise {
+    animation: rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rise {
+      animation-duration: 1ms;
+    }
+    .seat-piece {
+      transition-duration: 1ms;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
   }
 }
