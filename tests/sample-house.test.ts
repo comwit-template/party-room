@@ -30,13 +30,22 @@ describe('견본', () => {
     for (const image of house.gear.filter(({ group }) => group === 'thing').map(({ image }) => image)) expect(ratio(image)).toBe(1)
     for (const image of [house.location.image, ...house.places.map(({ image }) => image), ...spaces.flatMap(({ layouts }) => layouts.map(({ image }) => image))]) expect(ratio(image)).toBeCloseTo(3 / 2, 2)
   })
-  it.runIf(sample)('소리와 불을 쓰는 기준, 정원은 지어내지 않고 채울 자리로 둔다', () => {
-    const blanks = [house.rules.sound, house.rules.fire, ...house.safety.map(({ text }) => text), ...spaces.flatMap(({ specs }) => specs.map(({ value }) => value))]
-    for (const text of blanks) expect(text).toContain('적는 자리')
+  it.runIf(sample)('확인 전인 소리·화기 기준과 비상구 위치를 단정하지 않고 제작 안내를 노출하지 않는다', () => {
+    expect(house.rules.sound).toContain('시간과 음량 기준을 미리 확인')
+    expect(house.rules.fire).toContain('사용 가능한 위치를 확인')
+    expect(house.safety).toEqual([{ title: '비상구와 소화기', text: '입실할 때 비상구와 소화기 위치를 확인해 주세요.' }])
+    for (const space of spaces) expect(space.specs).toEqual([])
+    expect(JSON.stringify(sampleData)).not.toMatch(/적는 자리|견본|여기에 적/)
+  })
+  it.runIf(sample)('평일 3시간, 두 식탁, 12명은 기본 8명에 4명 요금만 한 번 더한다', async () => {
+    const { spaces: [space] } = await sampleHouseApi.find()
+    const price = quote(space, house.gear, { day: '2026-12-29', minutes: 180, people: 12, layout: 'split', gear: {} })
+    expect(price.lines.map(({ amount }) => amount)).toEqual([210000, 40000])
+    expect(price.total).toBe(250000)
   })
   it.runIf(sample)('술을 팔지 않는다', () => {
     expect(JSON.stringify([house.gear, house.scenes, spaces]).match(/술|와인|맥주|칵테일|샴페인|주류/g)).toBeNull()
-    expect(house.guides.map(({ text }) => text).join()).toContain('술을 팔지 않아요')
+    expect(house.guides.map(({ text }) => text).join()).toContain('술은 판매하지 않습니다')
   })
   it('다녀간 곳, 건수, 후기를 지어내지 않는다', () => {
     expect(JSON.stringify([house, spaces]).match(/후기|별점|할인|이벤트|무료|최고|최초|유일|1위|보장|\d+건|누적|브랜드가/g)).toBeNull()

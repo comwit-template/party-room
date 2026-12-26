@@ -12,6 +12,10 @@ import type { Gear, Layout, Space, SpaceInput, Quote, QuoteLine } from './types'
 export type RentOrder = { day: Day | null; minutes: number; people: number; layout: string; gear: Record<string, number> }
 
 export const won = (amount: number): string => `${amount.toLocaleString('ko-KR')}원`
+export function peopleRate({ basePeople, maxPeople, extraPrice }: Pick<SpaceInput, 'basePeople' | 'maxPeople' | 'extraPrice'>): string {
+  return `기본 인원 ${basePeople}명` + (extraPrice > 0 && basePeople < maxPeople ? ` · 추가 1인당 ${won(extraPrice)} (예약당 1회)` : '')
+}
+
 export const isWeekend = (day: Day): boolean => [0, 6].includes(weekday(day))
 /** 그날의 한 시간 요금. 날을 아직 고르지 않았으면 평일 요금 */
 export const hourPrice = (space: Pick<SpaceInput, 'price' | 'weekendPrice'>, day: Day | null): number =>
@@ -27,7 +31,7 @@ export function quote(space: Space, gear: Gear[], { day, minutes, people, layout
   const lines: QuoteLine[] = [{ label: space.name, detail: `${won(hourly)} × ${time}`, amount: forHours(hourly, minutes) }]
   if (over && space.extraPrice) lines.push({ label: `인원 추가 ${over}명`, detail: `${won(space.extraPrice)} × ${over}명`, amount: space.extraPrice * over })
   const layout = space.layouts.find(({ id }) => id === layoutId)
-  if (layout?.price) lines.push({ label: layout.name, detail: '배치 바꾸기', amount: layout.price })
+  if (layout?.price) lines.push({ label: layout.name, detail: '배치 요금', amount: layout.price })
   for (const item of gear) {
     const count = picked[item.id] ?? 0
     if (count < 1) continue

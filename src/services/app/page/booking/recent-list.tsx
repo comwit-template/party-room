@@ -13,14 +13,14 @@ export function RecentList() {
   if (!booking.recent.data.length) return null
   return (
     <section className="min-w-0">
-      <h2 className={sectionTitle}>이 브라우저에서 신청한 예약</h2>
-      <p className="mt-2 text-label text-muted-foreground">견본이라 실제로는 접수되지 않았어요.</p>
+      <h2 className={sectionTitle}>이 브라우저의 견본 예약</h2>
+      <p className="mt-2 text-label text-muted-foreground">실제 예약이나 결제 내역이 아닙니다.</p>
       <ul className="mt-6 divide-y divide-border border-y border-border">
         {booking.recent.data.map((item) => (
           <li key={item.id}>
             <Button type="button" variant="plain" size="none" onClick={() => booking.actions.show(item)} className="flex w-full items-center gap-5 py-4 text-left">
               <span className="min-w-0 flex-1 text-pretty"><span className="block text-body font-medium tabular-nums">{dayLabel(item.day)} {clock(item.start)} – {clock(item.start + item.minutes)}</span><span className="block text-label text-soft-foreground tabular-nums">{item.layout.name}, {item.people}명, {won(item.total)}</span></span>
-              <span className="text-label">{BOOKING_STATUS[item.status]}</span>
+              <span className="text-label">{item.status === 'requested' ? '저장' : BOOKING_STATUS[item.status]}</span>
               <ChevronRightIcon className="size-5 text-muted-foreground" />
             </Button>
           </li>

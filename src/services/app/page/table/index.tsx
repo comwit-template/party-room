@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 import { container, display, heading, Photo, sectionTitle } from '@/services/app/_components'
 import { useHouse } from '@/services/app/state/house'
 
-/** 요금에 들어 있는 기본 상차림 → 더할 수 있는 상차림 → 빌려주는 물건 */
+/** 요금에 들어 있는 기본 상차림 → 더할 수 있는 상차림 → 대여 물품 */
 export default function TablePage() {
   const house = useHouse((state) => ({ view: state.view.suspend() }))
   if (!house.view.data) return null
@@ -28,7 +28,7 @@ export default function TablePage() {
       </section>
       {tables.length ? (
         <section className={cn(container, 'pt-20 md:pt-36')}>
-          <h2 className={sectionTitle}>더하고 싶은 상차림</h2>
+          <h2 className={sectionTitle}>추가 상차림</h2>
           <ul className={cn('mt-7 grid gap-x-5 gap-y-12 sm:grid-cols-2 md:mt-10 lg:gap-x-8', tables.length % 4 ? 'lg:grid-cols-3' : 'lg:grid-cols-4')}>
             {tables.map(({ id, name, text, price, image }) => (
               <li key={id}>
@@ -42,7 +42,7 @@ export default function TablePage() {
       ) : null}
       {things.length ? (
         <section className={cn(container, 'pt-24 md:pt-40')}>
-          <h2 className={heading}>Also<span className="sr-only"> 빌려주는 물건</span></h2>
+          <h2 className={heading}>Also<span className="sr-only"> 대여 물품</span></h2>
           <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 md:mt-12 md:grid-cols-3 lg:grid-cols-6 lg:gap-x-5">
             {things.map(({ id, name, text, price, per, image }) => (
               <li key={id}>
@@ -55,7 +55,7 @@ export default function TablePage() {
           </ul>
         </section>
       ) : null}
-      <div className={cn(container, 'pt-16 md:pt-24')}><Button asChild className="h-13 px-8 text-body font-medium"><Link href="/reserve">날짜 고르고 담기</Link></Button></div>
+      <div className={cn(container, 'pt-16 md:pt-24')}><Button asChild className="h-13 px-8 text-body font-medium"><Link href="/reserve">예약 날짜 선택</Link></Button></div>
     </div>
   )
 }
@@ -64,7 +64,7 @@ const Included = ({ table }: { table: { title: string; text: string; included: s
   <>
     <h2 className={sectionTitle}>{table.title}</h2>
     <p className="mt-3 max-w-md text-body text-pretty text-silver">{table.text}</p>
-    <h3 className="mt-9 text-label text-silver">요금에 들어 있어요</h3>
+    <h3 className="mt-9 text-label text-silver">대관료에 포함된 품목</h3>
     <ul className="mt-3 max-w-md border-t border-white/40 text-body">
       {table.included.map((line) => <li key={line} className="border-b border-white/15 py-3">{line}</li>)}
     </ul>

@@ -1,3 +1,4 @@
+import { sampleSite } from '@/lib/site-mode'
 import { action } from '@comwit/state'
 import { toast } from '@/lib/components/ui/toast'
 import { popup } from '@/lib/popup'
@@ -34,9 +35,9 @@ export const requestActions = action<BookingActions>(({ state }) => {
 
     async cancel({ code, phone }: Booking) {
       const ok = await popup.confirm({
-        title: '예약 신청을 취소할까요?',
-        description: '고른 시각이 다른 분에게 다시 열려요.',
-        confirmText: '신청 취소',
+        title: sampleSite ? '견본 예약을 취소할까요?' : '예약 신청을 취소할까요?',
+        description: sampleSite ? '이 브라우저에 저장한 예약 상태만 바꿉니다.' : '다른 분이 이 시간을 예약할 수 있습니다.',
+        confirmText: sampleSite ? '견본 취소' : '신청 취소',
         cancelText: '그대로 두기',
         destructive: true,
       })

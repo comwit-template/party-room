@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { lengthLabel } from '@/lib/booking'
-import { layoutPeople, quote, sevenLength, won, type Space } from '@/lib/house'
+import { layoutPeople, peopleRate, quote, sevenLength, won, type Space } from '@/lib/house'
 import { Button } from '@/lib/components/ui/button'
 import { focusRing } from '@/lib/interaction'
 import { cn } from '@/lib/utils'
@@ -17,7 +17,7 @@ export default function PricePage() {
   return (
     <div className="pb-24 md:pb-40">
       <div className="bg-night text-white">
-        <div className={cn(container, 'pt-6 md:pt-10')}><h1><span className={cn(display, 'block')}>Seating</span><span className="mt-4 block text-body text-silver md:mt-6 md:text-title-md">자리 맞추기와 요금</span></h1></div>
+        <div className={cn(container, 'pt-6 md:pt-10')}><h1><span className={cn(display, 'block')}>Seating</span><span className="mt-4 block text-body text-silver md:mt-6 md:text-title-md">좌석 배치와 대관 요금</span></h1></div>
         {spaces.map((space) => (
           <section key={space.id} aria-label={`${space.name} 자리와 요금`} className={cn(container, 'py-10 md:py-16')}>
             {spaces.length > 1 ? <p className="mb-6 text-title-md">{space.name}</p> : null}
@@ -26,27 +26,27 @@ export default function PricePage() {
         ))}
       </div>
       <section className={cn(container, 'pt-16 md:pt-32')}>
-        <h2 className={sectionTitle}>한 시간 요금</h2>
+        <h2 className={sectionTitle}>시간당 대관료</h2>
         {info.priceNote ? <p className="mt-2 text-body text-pretty text-soft-foreground">{info.priceNote}</p> : null}
         <ul className="mt-7 border-t border-foreground md:mt-10">
           {spaces.map((space) => (
             <li key={space.id} className="grid gap-x-16 gap-y-5 border-b border-border py-8 md:grid-cols-[1fr_auto_auto] md:items-end md:py-12">
-              <p className="max-w-lg text-body text-pretty text-soft-foreground"><span className="block text-title-md font-medium text-foreground">{space.name}</span>{lengthLabel(space.minMinutes)}부터 {lengthLabel(info.booking.unit)}씩 늘려요. {space.basePeople}명까지는 같은 값이고, 한 분 더 오실 때마다 {won(space.extraPrice)}을 한 번 더해요.</p>
+              <p className="max-w-lg text-body text-pretty text-soft-foreground"><span className="block text-title-md font-medium text-foreground">{space.name}</span>최소 {lengthLabel(space.minMinutes)} · 최대 {lengthLabel(space.maxMinutes)} · {lengthLabel(info.booking.unit)} 단위<br />{peopleRate(space)}</p>
               <Hourly name="평일" amount={space.price} />
               <Hourly name="토 · 일" amount={space.weekendPrice} />
             </li>
           ))}
         </ul>
-        <Link href="/table" className={cn(textLink, 'mt-5')}>더할 수 있는 상차림과 물건</Link>
+        <Link href="/table" className={cn(textLink, 'mt-5')}>상차림과 대여 물품 요금</Link>
       </section>
       <div className={cn(container, 'grid gap-14 pt-20 md:grid-cols-2 md:gap-16 md:pt-32')}>
         <section>
-          <h2 className={sectionTitle}>여는 시간</h2>
+          <h2 className={sectionTitle}>운영 시간</h2>
           <HoursTable hours={info.hours} className="mt-5" />
-          <p className="mt-4 text-label text-pretty text-muted-foreground">앞뒤 예약 사이에는 준비와 정리로 {lengthLabel(info.booking.before + info.booking.after)}을 비워요. 이 시간은 요금에 들어가지 않아요. 밤 12시를 넘기는 예약은 받지 않아요.</p>
+          <p className="mt-4 text-label text-pretty text-muted-foreground">예약 사이에 준비와 정리 시간({lengthLabel(info.booking.before + info.booking.after)})을 둡니다. 이 시간에는 요금을 부과하지 않습니다. 자정을 넘겨 이용할 수 없습니다.</p>
         </section>
         <section>
-          <h2 className={sectionTitle}>취소하면</h2>
+          <h2 className={sectionTitle}>취소 시 환불 기준</h2>
           <dl className="mt-5 border-t border-foreground text-body">
             {info.refunds.map(({ when, back }) => <div key={when} className="flex justify-between gap-4 border-b border-border py-3.5"><dt className="text-soft-foreground">{when}</dt><dd className="text-right">{back}</dd></div>)}
           </dl>
@@ -88,7 +88,7 @@ function Seating({ space, unit }: { space: Space; unit: number }) {
         </div>
         <div>
           <QuoteLines {...price} />
-          <Link href={`/reserve?${new URLSearchParams({ space: space.slug, people: String(people), layout: layout.id, len: String(minutes) })}`} className={cn(candleButton, 'mt-7 w-full')}>이 자리로 날짜 고르기</Link>
+          <Link href={`/reserve?${new URLSearchParams({ space: space.slug, people: String(people), layout: layout.id, len: String(minutes) })}`} className={cn(candleButton, 'mt-7 w-full')}>이 배치로 날짜 선택</Link>
         </div>
       </div>
     </SeatPicker>

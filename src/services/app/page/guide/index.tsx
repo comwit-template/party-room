@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { CheckIcon, CopyIcon, ExternalLinkIcon, PhoneIcon } from '@comwit/ui/icons'
 import { Button } from '@/lib/components/ui/button'
 import { toast } from '@/lib/components/ui/toast'
+import { sampleSite } from '@/lib/site-mode'
 import type { House } from '@/lib/house'
 import { cn } from '@/lib/utils'
 import { container, display, heading, Photo, Rows, RuleRows, sectionTitle } from '@/services/app/_components'
@@ -22,9 +23,9 @@ export default function GuidePage() {
         <h1><span className={cn(display, 'block')}>Before Seven</span><span className="mt-4 block text-body text-soft-foreground md:mt-6 md:text-title-md">이용 안내</span></h1>
         <div className="mt-14 grid gap-16 md:mt-24 md:gap-28">
           <Part title="예약하기 전에"><RuleRows rules={rules} /></Part>
-          {guides.length ? <Part title="쓰시는 날"><Rows rows={guides} /></Part> : null}
+          {guides.length ? <Part title="당일 이용 안내"><Rows rows={guides} /></Part> : null}
           {safety.length ? <Part title="안전"><Rows rows={safety} /></Part> : null}
-          {refunds.length ? <Part title="취소하면"><Rows rows={refunds.map(({ when, back }) => ({ title: when, text: back }))} /></Part> : null}
+          {refunds.length ? <Part title="취소 시 환불 기준"><Rows rows={refunds.map(({ when, back }) => ({ title: when, text: back }))} /></Part> : null}
         </div>
       </div>
       <Location house={info} />
@@ -58,7 +59,7 @@ function Location({ house }: { house: House }) {
           <p className="mt-6 flex flex-wrap gap-2">
             <CopyButton text={location.address} />
             {location.mapUrl ? <Button asChild variant="plain" size="none" className={ghost}><Link href={location.mapUrl} prefetch={false} target="_blank" rel="noreferrer"><ExternalLinkIcon className="size-4" /> 지도에서 열기</Link></Button> : null}
-            <Button asChild variant="plain" size="none" className={ghost}><a href={`tel:${contact.phone}`}><PhoneIcon className="size-4" /> {contact.phone}</a></Button>
+            {sampleSite ? null : <Button asChild variant="plain" size="none" className={ghost}><a href={`tel:${contact.phone}`}><PhoneIcon className="size-4" /> {contact.phone}</a></Button>}
           </p>
           <dl className="mt-10 border-t border-white/40">
             {location.guides.map(({ title, text }) => (
@@ -87,12 +88,12 @@ function CopyButton({ text }: { text: string }) {
       onClick={() =>
         navigator.clipboard.writeText(text).then(
           () => setCopied(true),
-          () => toast.error('복사하지 못했어요. 주소를 길게 눌러 주세요.'),
+          () => toast.error('주소를 복사할 수 없습니다. 주소를 길게 눌러 주세요.'),
         )
       }
     >
       {copied ? <CheckIcon className="size-4" /> : <CopyIcon className="size-4" />}
-      {copied ? '복사했어요' : '주소 복사'}
+      {copied ? '복사 완료' : '주소 복사'}
     </Button>
   )
 }

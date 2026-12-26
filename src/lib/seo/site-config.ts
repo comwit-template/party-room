@@ -4,7 +4,7 @@ export const siteConfig = {
   /** 로고 글자. 관리자와 없는 화면에서 쓴다. 사이트의 이름은 파티룸 정보를 따른다. */
   wordmark: "After Seven",
   title: "애프터세븐 After Seven | 저녁 일곱 시, 긴 식탁이 있는 방",
-  description: "긴 식탁 하나를 저녁 모임에 빌려드려요. 인원을 바꾸면 의자가 놓이고 총액과 한 사람 값이 바로 나와요.",
+  description: "한 팀만 이용하는 파티룸입니다. 기본 식기를 제공하며 음식 반입과 배달이 가능합니다. 인원에 맞는 좌석 배치와 대관료를 확인하세요.",
   /** 1200×630, public/og.png */
   ogImage: "/og.png",
   locale: "ko_KR",

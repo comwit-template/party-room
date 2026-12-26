@@ -3,7 +3,7 @@ import { buildMetadata } from "@/lib/seo";
 import { PageBones } from "@/services/app/_components";
 import SpacePage from "@/services/app/page/space";
 
-export const metadata = buildMetadata({ title: "공간", description: "꽃무늬 벽지와 긴 식탁이 있는 방, 부엌과 창가 자리, 식탁을 놓는 세 가지 방법을 보세요.", path: "/space" });
+export const metadata = buildMetadata({ title: "공간", description: "한 팀만 쓰는 파티룸의 주방과 창가 자리, 좌석 배치별 이용 인원과 요금을 확인하세요.", path: "/space" });
 
 export default function Page() {
   return (

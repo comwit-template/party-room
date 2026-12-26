@@ -8,9 +8,9 @@ import { NextButton, type BarProps } from './next-bar'
 export function Summary(props: BarProps) {
   const { space, day, start, minutes, people, layout, price } = props.draft
   return (
-    <aside aria-label="고른 예약" className="hidden self-start lg:sticky lg:top-28 lg:block">
+    <aside aria-label="예약 요약" className="hidden self-start lg:sticky lg:top-28 lg:block">
       <p className="text-title-md font-medium">{space.name}</p>
-      <p className="mt-1 text-body text-soft-foreground">{day ? dayLabel(day) : '날짜를 아직 고르지 않았어요'}</p>
+      <p className="mt-1 text-body text-soft-foreground">{day ? dayLabel(day) : '날짜 미선택'}</p>
       <p className="numeral mt-5 text-[2.25rem] leading-none">{start === null ? '––:––' : `${clock(start)} – ${clock(start + minutes)}`}</p>
       <p className="mt-3 mb-5 text-label text-muted-foreground">{layout.name}, {people}명</p>
       <QuoteLines {...price} />

@@ -76,7 +76,7 @@ export function RentCalendar({ days, first, value, onChange }: { days: RentDay[]
           )
         })}
       </div>
-      <p className="mt-3 text-label text-muted-foreground">{clock(first)}이 적힌 날은 그 시각부터 비어 있어요.</p>
+      <p className="mt-3 text-label text-muted-foreground">시간 표시가 있는 날은 {clock(first)}부터 예약할 수 있습니다.</p>
     </div>
   )
 }

@@ -1,7 +1,7 @@
 'use client'
 
 import { MinusIcon, PlusIcon } from '@comwit/ui/icons'
-import { eachPrice, layoutPeople, won, type Layout, type Space } from '@/lib/house'
+import { eachPrice, layoutPeople, peopleRate, won, type Layout, type Space } from '@/lib/house'
 import { Button } from '@/lib/components/ui/button'
 import { focusRing } from '@/lib/interaction'
 import { cn } from '@/lib/utils'
@@ -48,14 +48,17 @@ export function SeatPicker({ space, layout, people, total, note, onChange, child
               <Button type="button" variant="plain" size="none" className={round} disabled={people >= most} onClick={() => onChange({ people: people + 1 })} aria-label="인원 늘리기"><PlusIcon className="size-5" /></Button>
             </div>
           </div>
-          <p className="max-w-sm text-label text-pretty text-silver md:pb-2 md:text-body">{layout.text} {most}명까지 받아요.</p>
+          <p className="max-w-sm text-label text-pretty text-silver md:pb-2 md:text-body">{layout.text} 최대 {most}명{layout.price ? ` · 배치 요금 ${won(layout.price)}` : ''}</p>
           <div className="md:text-right">
-            <p className="text-label text-silver">{note}</p>
+            <p className="text-label text-silver">{note}<span className="sr-only"> 총액</span></p>
             <p aria-live="polite" className="numeral mt-1.5 text-[2.125rem] leading-none whitespace-nowrap md:text-[3.25rem]">{total.toLocaleString('ko-KR')}<Won /></p>
-            <p className="mt-3 text-body whitespace-nowrap tabular-nums">한 분 <span className="text-candle">{won(eachPrice(total, people))}</span></p>
+            <p className="mt-3 text-label whitespace-nowrap tabular-nums md:text-body">1인당 <span className="text-candle">{won(eachPrice(total, people))}</span></p>
           </div>
         </div>
       </div>
+      <p className="mt-6 text-label text-pretty text-silver md:text-right">
+        {peopleRate(space)}
+      </p>
       {children}
     </div>
   )

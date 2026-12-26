@@ -17,7 +17,7 @@ export default function SpacePage() {
       {spaces.map((space, index) => <SpaceSection key={space.id} house={info} space={space} first={index === 0} />)}
       {info.places.length ? (
         <section className={cn(container, 'pt-24 md:pt-40')}>
-          <h2 className="sr-only">함께 쓰는 곳</h2>
+          <h2 className="sr-only">부엌과 휴식 공간</h2>
           <ul className="grid gap-12 lg:grid-cols-12 lg:gap-10">
             {info.places.map(({ name, text, image }, index) => (
               <li key={name} className={index % 2 ? 'lg:col-span-5 lg:pt-48' : 'lg:col-span-7'}>
@@ -31,7 +31,7 @@ export default function SpacePage() {
       ) : null}
       {info.safety.length ? (
         <section className={cn(container, 'grid gap-6 pt-24 lg:grid-cols-12 lg:pt-40')}>
-          <h2 className={cn(sectionTitle, 'lg:col-span-5')}>안전하게 쓰려면</h2>
+          <h2 className={cn(sectionTitle, 'lg:col-span-5')}>입실 시 확인 사항</h2>
           <Rows rows={info.safety} className="lg:col-span-7" />
         </section>
       ) : null}
@@ -43,12 +43,13 @@ function SpaceSection({ house, space, first }: { house: House; space: Space; fir
   const range = openRange(house)
   const Title = first ? 'h1' : 'h2'
   const rows = [
-    ['한 시간', `평일 ${won(space.price)}, 주말 ${won(space.weekendPrice)}`],
+    ['시간당 대관료', `평일 ${won(space.price)}, 주말 ${won(space.weekendPrice)}`],
     ['최소 이용 시간', lengthLabel(space.minMinutes)],
-    ['예약 받는 인원', `${space.basePeople}명까지 기본, 최대 ${space.maxPeople}명`],
-    ['여는 때', `${workDays(house, space.week)}, ${clock(range.from)} – ${clock(range.to)}`],
+    ['이용 인원', `기본 ${space.basePeople}명 · 최대 ${space.maxPeople}명`],
+    ...(space.extraPrice > 0 && space.basePeople < space.maxPeople ? [['인원 추가 요금', `1인당 ${won(space.extraPrice)} (예약당 1회)`]] : []),
+    ['운영 시간', `${workDays(house, space.week)}, ${clock(range.from)} – ${clock(range.to)}`],
     ...space.specs.map(({ name, value }) => [name, value]),
-    ...(space.included.length ? [['들어 있는 것', space.included.join(', ')]] : []),
+    ...(space.included.length ? [['기본 제공', space.included.join(', ')]] : []),
   ]
   return (
     <section id={space.slug} aria-label={space.name}>
@@ -74,12 +75,12 @@ function SpaceSection({ house, space, first }: { house: House; space: Space; fir
         </dl>
       </div>
       <div className={cn(container, 'pt-24 md:pt-40')}>
-        <h2 className={heading}>Three Ways<span className="sr-only"> 식탁을 놓는 방법</span></h2>
+        <h2 className={heading}>Three Ways<span className="sr-only"> 좌석 배치</span></h2>
         <ul className="mt-8 grid gap-10 md:mt-12 md:grid-cols-3 md:gap-6">
           {space.layouts.map((layout) => (
             <li key={layout.id}>
               <Photo image={layout.image} alt={layout.name} sizes="(min-width: 768px) 33vw, 100vw" className="aspect-[3/2] w-full" />
-              <p className="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 text-title-md font-medium">{layout.name}<span className="text-label font-normal text-muted-foreground">{layoutPeople(space, layout)}명까지{layout.price ? `, ${won(layout.price)}` : ''}</span></p>
+              <p className="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 text-title-md font-medium">{layout.name}<span className="text-label font-normal text-muted-foreground">{layoutPeople(space, layout)}명까지{layout.price ? ` · ${won(layout.price)} 추가` : ''}</span></p>
               <p className="mt-1.5 text-body text-pretty text-soft-foreground">{layout.text}</p>
             </li>
           ))}

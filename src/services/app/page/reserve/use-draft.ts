@@ -6,7 +6,7 @@ import { freeSeven, gearParam, layoutPeople, quote, readGear, rentDays, rentLeng
 
 export const STEPS = ['time', 'seat', 'gear', 'person', 'confirm'] as const
 export type Step = (typeof STEPS)[number]
-export const STEP_NAMES: Record<Step, string> = { time: '시각', seat: '자리', gear: '상차림', person: '예약자', confirm: '확인' }
+export const STEP_NAMES: Record<Step, string> = { time: '시간', seat: '좌석', gear: '상차림', person: '예약자', confirm: '확인' }
 
 type Change = { space?: string; day?: Day | null; at?: Minute | null; len?: number; people?: number; layout?: string; gear?: Record<string, number>; step?: Step }
 

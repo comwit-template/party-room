@@ -1,14 +1,15 @@
 'use client'
 
-import { GEAR_GROUP, type Gear } from '@/lib/house'
+import { GEAR_GROUP, type Gear, type House } from '@/lib/house'
 import { GearGrid, pageTitle } from '@/services/app/_components'
 import type { Draft } from './use-draft'
 
-export function GearStep({ gear, draft }: { gear: Gear[]; draft: Draft }) {
+export function GearStep({ gear, included, draft }: { gear: Gear[]; included: House['table']['included']; draft: Draft }) {
   return (
     <>
-      <h1 className={pageTitle}>상에 더할 게 있으세요?</h1>
-      <p className="mt-2 text-body text-soft-foreground">접시와 은식기, 초는 이미 놓여 있어요. 없으면 그대로 넘어가세요.</p>
+      <h1 className={pageTitle}>추가 상차림과 대여 물품</h1>
+      {included.length ? <p className="mt-2 text-body text-pretty text-soft-foreground">기본 제공 · {included.join(', ')}</p> : null}
+      <p className="mt-2 text-body text-soft-foreground">추가 품목은 선택 사항입니다.</p>
       {(['table', 'thing'] as const).map((group) => {
         const mine = gear.filter((item) => item.group === group)
         return mine.length ? (
